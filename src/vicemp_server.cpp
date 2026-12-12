@@ -516,6 +516,15 @@ void webServerThread(uint16_t webPort) {
             else if (cmd == "toggle_pvp")body = executeAdminActionLocked("WebPanel", ACMD_TOGGLE_PVP, -1, 0, 0, 0, 0, 0, 0, nullptr);
             else if (cmd == "time")      body = executeAdminActionLocked("WebPanel", ACMD_SET_TIME, -1, uint8_t(h), 0, 0, 0, 0, 0, nullptr);
             else if (cmd == "announce")  body = executeAdminActionLocked("WebPanel", ACMD_ANNOUNCE, -1, 0, 0, 0, 0, 0, 0, txt.c_str());
+            else if (cmd == "chat") {
+                PktServerEvent cev{};
+                cev.h = {kProtoMagic, MSG_SERVER_EVENT, 0, ++g_seq};
+                cev.cmd = ACMD_CHAT_BROADCAST;
+                snprintf(cev.text, sizeof(cev.text), "[SERVIDOR] %s", txt.c_str());
+                addLogLocked("[CHAT] %s", cev.text);
+                broadcastAllLocked(&cev, sizeof(cev));
+                body = "Mensagem enviada no Chat RP!";
+            }
             else if (cmd == "heal")      body = executeAdminActionLocked("WebPanel", ACMD_HEAL_PLAYER, id, 0, 0, 0, 0, 0, 0, nullptr);
             else if (cmd == "money")     body = executeAdminActionLocked("WebPanel", ACMD_GIVE_MONEY_PLAYER, id, 0, 0, amount > 0 ? amount : 50000, 0, 0, 0, nullptr);
             else if (cmd == "role")      body = executeAdminActionLocked("WebPanel", ACMD_SET_ROLE, id, 0, 0, 0, 0, 0, 0, nullptr);
@@ -706,6 +715,12 @@ int main() {
                 addLogLocked("[ENTRADA] #%d '%s' (%s) entrou [%s] ($%lld). Online: %u/%d",
                              slot, c.name, cip.c_str(), c.role == ROLE_ADMIN ? "ADMIN" : (c.role == ROLE_VIP ? "VIP" : "PLAYER"),
                              static_cast<long long>(c.money), countOnlineLocked(), g_cfg.maxPlayers);
+
+                PktServerEvent joinEv{};
+                joinEv.h = {kProtoMagic, MSG_SERVER_EVENT, uint8_t(slot), ++g_seq};
+                joinEv.cmd = ACMD_CHAT_BROADCAST;
+                snprintf(joinEv.text, sizeof(joinEv.text), "[SERVIDOR] %s entrou no servidor!", c.name);
+                broadcastAllLocked(&joinEv, sizeof(joinEv), slot);
 
                 PktWelcome w{};
                 w.h = {kProtoMagic, MSG_WELCOME, uint8_t(slot), ++g_seq};

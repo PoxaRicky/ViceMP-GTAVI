@@ -118,10 +118,14 @@
 
   <div class="grid2">
     <section class="card">
-      <h3>Anúncio Global & Controle de Horário</h3>
-      <div class="row" style="margin-bottom:14px;">
-        <input id="annText" placeholder="Digite um anúncio global para aparecer no topo da tela de todos..." style="flex:1;">
+      <h3>Anúncio Global, Chat RP & Controle de Horário</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <input id="annText" placeholder="Anúncio global (banner no topo da tela de todos)..." style="flex:1;">
         <button class="btn btn-pink" onclick="sendAnnounce()">Enviar Anúncio</button>
+      </div>
+      <div class="row" style="margin-bottom:14px;">
+        <input id="chatText" placeholder="Enviar mensagem no Chat RP como [SERVIDOR]..." style="flex:1;" onkeydown="if(event.key==='Enter')sendServerChat()">
+        <button class="btn btn-cyan" onclick="sendServerChat()">Enviar no Chat</button>
       </div>
       <div class="row" style="margin-bottom:16px;">
         <button class="btn" onclick="act('/api/action?cmd=time&h=6')">Amanhecer (06:00)</button>
@@ -187,6 +191,12 @@ function sendAnnounce() {
   if (!v) return;
   act('/api/action?cmd=announce&text=' + encodeURIComponent(v));
   document.getElementById('annText').value = '';
+}
+function sendServerChat() {
+  const v = document.getElementById('chatText').value.trim();
+  if (!v) return;
+  act('/api/action?cmd=chat&text=' + encodeURIComponent(v));
+  document.getElementById('chatText').value = '';
 }
 function saveConfig() {
   const q = new URLSearchParams({
