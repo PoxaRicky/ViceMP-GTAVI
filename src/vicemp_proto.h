@@ -3,9 +3,10 @@
 
 namespace vicemp {
 
-constexpr uint32_t kProtoMagic   = 0x564D5032u;  // "VMP2"
+constexpr uint32_t kProtoMagic   = 0x564D5033u;  // "VMP3"
 constexpr uint16_t kDefaultPort  = 27777;
 constexpr uint16_t kLanDiscPort  = 27778;
+constexpr uint16_t kWebPort      = 8080;
 constexpr int      kMaxPlayers   = 16;
 constexpr uint32_t kUnarmedHash  = 0x5595784Fu;
 constexpr uint32_t kCashItemHash = 0x7C407083u;  // joaat("currency_cash")
@@ -22,7 +23,14 @@ enum MsgType : uint8_t {
     MSG_LAN_DISCOVER = 9,
     MSG_LAN_INFO     = 10,
     MSG_PING         = 11,
-    MSG_PONG         = 12
+    MSG_PONG         = 12,
+    MSG_CHAT         = 13
+};
+
+enum PlayerRole : uint8_t {
+    ROLE_PLAYER = 0,
+    ROLE_VIP    = 1,
+    ROLE_ADMIN  = 2
 };
 
 enum PlayerFlags : uint8_t {
@@ -31,7 +39,8 @@ enum PlayerFlags : uint8_t {
     PFLAG_SHOOTING  = 1 << 2,
     PFLAG_AIMING    = 1 << 3,
     PFLAG_DEAD      = 1 << 4,
-    PFLAG_IS_ADMIN  = 1 << 5
+    PFLAG_IS_ADMIN  = 1 << 5,
+    PFLAG_IS_VIP    = 1 << 6
 };
 
 enum AdminCmdId : uint8_t {
@@ -44,7 +53,14 @@ enum AdminCmdId : uint8_t {
     ACMD_BRING_PLAYER      = 7,
     ACMD_HEAL_PLAYER       = 8,
     ACMD_GIVE_MONEY_PLAYER = 9,
-    ACMD_KICK_PLAYER       = 10
+    ACMD_KICK_PLAYER       = 10,
+    ACMD_BAN_PLAYER        = 11,
+    ACMD_SET_SPAWN         = 12,
+    ACMD_REPAIR_ALL_VEH    = 13,
+    ACMD_SET_ROLE          = 14,
+    ACMD_CHAT_BROADCAST    = 15,
+    ACMD_PAYCHECK          = 16,
+    ACMD_SYNC_SERVER_INFO  = 17
 };
 
 #pragma pack(push, 1)
@@ -65,20 +81,28 @@ struct PktHello {
 struct PktWelcome {
     MsgHeader h;
     uint8_t  assignedId;
-    uint8_t  isAdmin;
+    uint8_t  role;         // PlayerRole
     uint8_t  pvpAllowed;
     uint8_t  maxPlayers;
     uint8_t  clockHour;
     uint8_t  clockMin;
     uint8_t  onlineCount;
-    uint8_t  pad;
+    uint8_t  forceSpawn;   // 1 = teleporta jogador para spawnX/Y/Z ao conectar
     int64_t  money;
+    float    spawnX, spawnY, spawnZ;
     char     serverName[40];
+    char     welcomeMsg[64];
+    char     gameMode[24];
 };
 
 struct PktPing {
     MsgHeader h;
     uint32_t  clientMs;
+};
+
+struct PktChat {
+    MsgHeader h;
+    char      text[80];
 };
 
 struct PktPlayerState {
@@ -104,6 +128,7 @@ struct PktPlayerState {
     float vehX, vehY, vehZ;
     float vehHeading;
     float vehSpeed;
+    char  zoneName[24];
 };
 
 struct PktWorldSync {
@@ -115,9 +140,10 @@ struct PktWorldSync {
     uint8_t  clockHour;
     uint8_t  clockMin;
     uint8_t  pvpAllowed;
-    uint8_t  pad;
+    uint8_t  role;
 
     char     name[24];
+    char     zoneName[24];
     float posX, posY, posZ;
     float heading;
     float speed;
@@ -141,6 +167,7 @@ struct PktPlayerLeft {
     uint8_t remoteId;
     uint8_t onlineCount;
     uint8_t pad[2];
+    char    name[24];
 };
 
 struct PktAdminCmd {
@@ -151,7 +178,7 @@ struct PktAdminCmd {
     uint8_t arg2;
     int32_t amount;
     float   x, y, z;
-    char    text[64];
+    char    text[80];
 };
 
 struct PktServerEvent {
@@ -162,7 +189,7 @@ struct PktServerEvent {
     uint8_t pad;
     int32_t amount;
     float   x, y, z;
-    char    text[64];
+    char    text[96];
 };
 
 struct PktLanDiscover {
@@ -175,6 +202,7 @@ struct PktLanInfo {
     uint8_t  onlineCount;
     uint8_t  maxPlayers;
     char     serverName[40];
+    char     gameMode[24];
 };
 
 #pragma pack(pop)

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ViceMP Admin Panel — Painel de Controle GTA VI</title>
+<style>
+  :root {
+    --bg: #0b0e17; --card: #131826; --card2: #192033; --border: #252f4a;
+    --pink: #ff2e88; --cyan: #00e5ff; --gold: #ffd24c; --green: #38e54d; --red: #ff4757;
+    --text: #eef2ff; --muted: #8b97b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+  header {
+    background: linear-gradient(90deg, #121728 0%, #1c122d 100%);
+    border-bottom: 1px solid var(--border); padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    background: linear-gradient(135deg, var(--pink), var(--cyan));
+    color: #090c14; font-weight: 900; padding: 6px 12px; border-radius: 8px; letter-spacing: 1px;
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 8px; background: #0e2418;
+    border: 1px solid #1f5c35; color: var(--green); padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  main { max-width: 1320px; margin: 22px auto; padding: 0 20px 40px; display: grid; gap: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  }
+  .stat small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .stat h2 { margin-top: 6px; font-size: 24px; }
+  .grid2 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+  @media (max-width: 960px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { font-size: 15px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; color: var(--cyan); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #1f2840; }
+  th { color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+  .badge { padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+  .b-admin { background: #33270a; color: var(--gold); border: 1px solid #6b5012; }
+  .b-vip   { background: #26143b; color: #d580ff; border: 1px solid #59268a; }
+  .b-user  { background: #0d2536; color: var(--cyan); border: 1px solid #164f70; }
+  .btn {
+    background: var(--card2); color: var(--text); border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; transition: .15s;
+  }
+  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn-pink { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .btn-cyan { background: #0b4a5e; border-color: var(--cyan); color: #e6fbff; }
+  .btn-gold { background: #4a3709; border-color: var(--gold); color: var(--gold); }
+  .btn-red  { background: #45131c; border-color: var(--red); color: #ffb3ba; }
+  .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+  .field label { font-size: 12px; color: var(--muted); }
+  input, select {
+    background: #0d1220; border: 1px solid var(--border); color: var(--text);
+    padding: 8px 11px; border-radius: 8px; font-size: 13.5px; width: 100%;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--cyan); }
+  .logs {
+    background: #080b12; border: 1px solid #1e263b; border-radius: 10px;
+    padding: 12px; height: 220px; overflow-y: auto; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.5;
+  }
+  .log-line { color: #b7c4e0; border-bottom: 1px solid #111726; padding: 2px 0; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #142b1c; border: 1px solid var(--green);
+    color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 13.5px; display: none; z-index: 99;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">VICEMP v3.0</div>
+    <div>
+      <div id="hdrName" style="font-weight:700;font-size:17px;">Servidor ViceMP Brasil</div>
+      <div style="font-size:12px;color:var(--muted);">Painel de Controle Web (estilo txAdmin) — GTA VI Online / RP</div>
+    </div>
+  </div>
+  <div class="status-pill"><span class="dot"></span><span id="hdrStatus">SERVIDOR ONLINE</span></div>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat"><small>Jogadores Online</small><h2 id="stPlayers">0 / 8</h2></div>
+    <div class="stat"><small>Horário Global</small><h2 id="stClock">12:00</h2></div>
+    <div class="stat"><small>Modo do Servidor</small><h2 id="stMode" style="font-size:18px;">RP / História</h2></div>
+    <div class="stat"><small>PvP / Fogo Amigo</small><h2 id="stPvp">DESLIGADO</h2></div>
+    <div class="stat"><small>Porta UDP / Uptime</small><h2 id="stUp" style="font-size:18px;">27777 · 0m</h2></div>
+  </section>
+
+  <section class="card">
+    <h3>
+      <span>Jogadores Conectados ao Vivo</span>
+      <div class="row">
+        <button class="btn btn-cyan" onclick="act('/api/action?cmd=heal_all')">Curar Todos</button>
+        <button class="btn btn-gold" onclick="act('/api/action?cmd=money_all&amount=10000')">+$10k Todos</button>
+        <button class="btn btn-gold" onclick="act('/api/action?cmd=money_all&amount=100000')">+$100k Todos</button>
+        <button class="btn" onclick="act('/api/action?cmd=repair_all')">Reparar Carros</button>
+        <button class="btn btn-pink" onclick="act('/api/action?cmd=toggle_pvp')">Alternar PvP</button>
+      </div>
+    </h3>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Nick</th><th>Cargo</th><th>Região / Local</th><th>Vida</th><th>Saldo</th><th>IP</th><th>Ações Admin</th></tr>
+      </thead>
+      <tbody id="playersBody">
+        <tr><td colspan="8" style="color:var(--muted);text-align:center;padding:18px;">Nenhum jogador conectado no momento.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h3>Anúncio Global & Controle de Horário</h3>
+      <div class="row" style="margin-bottom:14px;">
+        <input id="annText" placeholder="Digite um anúncio global para aparecer no topo da tela de todos..." style="flex:1;">
+        <button class="btn btn-pink" onclick="sendAnnounce()">Enviar Anúncio</button>
+      </div>
+      <div class="row" style="margin-bottom:16px;">
+        <button class="btn" onclick="act('/api/action?cmd=time&h=6')">Amanhecer (06:00)</button>
+        <button class="btn" onclick="act('/api/action?cmd=time&h=12')">Meio-Dia (12:00)</button>
+        <button class="btn" onclick="act('/api/action?cmd=time&h=18')">Pôr do Sol (18:00)</button>
+        <button class="btn" onclick="act('/api/action?cmd=time&h=0')">Meia-Noite (00:00)</button>
+      </div>
+      <h3 style="margin-top:8px;">Console & Logs do Servidor ao Vivo</h3>
+      <div id="logBox" class="logs"></div>
+    </section>
+
+    <section class="card">
+      <h3>Configurações do Servidor (Salva em server.ini)</h3>
+      <div class="field"><label>Nome do Servidor</label><input id="cfgName"></div>
+      <div class="field"><label>Mensagem de Boas-Vindas</label><input id="cfgWelcome"></div>
+      <div class="row">
+        <div class="field" style="flex:1;"><label>Modo de Jogo</label>
+          <select id="cfgMode">
+            <option value="RP Livre">RP Livre</option>
+            <option value="Historia Co-op">História Co-op</option>
+            <option value="PvP Arena">PvP Arena</option>
+          </select>
+        </div>
+        <div class="field" style="width:110px;"><label>Máx. Players</label><input id="cfgMax" type="number" min="2" max="16"></div>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1;"><label>Trazer ao Spawn Oficial ao Entrar</label>
+          <select id="cfgForceSpawn">
+            <option value="1">SIM (Sincroniza local de todos)</option>
+            <option value="0">NÃO (Manter onde cada um está)</option>
+          </select>
+        </div>
+        <div class="field" style="width:130px;"><label>Salário RP ($/5m)</label><input id="cfgPaycheck" type="number" min="0" max="500000"></div>
+      </div>
+      <div class="field"><label>Senha de Administrador</label><input id="cfgPass"></div>
+      <button class="btn btn-cyan" style="width:100%;padding:10px;" onclick="saveConfig()">Salvar Configurações Agora</button>
+
+      <h3 style="margin-top:18px;">Plugins / Mods na Pasta plugins\</h3>
+      <div id="pluginsBox" style="font-size:13px;color:var(--muted);">Nenhum plugin adicional na pasta plugins\.</div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+let cfgLoaded = false;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 3000);
+}
+async function act(url) {
+  try {
+    const r = await fetch(url);
+    const t = await r.text();
+    toast(t || 'Comando executado!');
+    refresh();
+  } catch (e) { toast('Erro ao comunicar com o servidor.'); }
+}
+function sendAnnounce() {
+  const v = document.getElementById('annText').value.trim();
+  if (!v) return;
+  act('/api/action?cmd=announce&text=' + encodeURIComponent(v));
+  document.getElementById('annText').value = '';
+}
+function saveConfig() {
+  const q = new URLSearchParams({
+    name: document.getElementById('cfgName').value,
+    welcome: document.getElementById('cfgWelcome').value,
+    mode: document.getElementById('cfgMode').value,
+    max: document.getElementById('cfgMax').value,
+    force_spawn: document.getElementById('cfgForceSpawn').value,
+    paycheck: document.getElementById('cfgPaycheck').value,
+    pass: document.getElementById('cfgPass').value
+  });
+  act('/api/config?' + q.toString());
+}
+async function refresh() {
+  try {
+    const res = await fetch('/api/status');
+    const d = await res.json();
+    document.getElementById('hdrName').textContent = d.name;
+    document.getElementById('stPlayers').textContent = `${d.online} / ${d.maxPlayers}`;
+    document.getElementById('stClock').textContent = d.clock;
+    document.getElementById('stMode').textContent = d.mode;
+    document.getElementById('stPvp').textContent = d.pvp ? 'LIGADO' : 'DESLIGADO';
+    document.getElementById('stUp').textContent = `${d.port} · ${d.uptimeMin}m`;
+
+    if (!cfgLoaded) {
+      cfgLoaded = true;
+      document.getElementById('cfgName').value = d.name;
+      document.getElementById('cfgWelcome').value = d.welcome;
+      document.getElementById('cfgMode').value = d.mode;
+      document.getElementById('cfgMax').value = d.maxPlayers;
+      document.getElementById('cfgForceSpawn').value = d.forceSpawn ? '1' : '0';
+      document.getElementById('cfgPaycheck').value = d.paycheck;
+      document.getElementById('cfgPass').value = d.adminPass;
+    }
+
+    const tb = document.getElementById('playersBody');
+    if (!d.players.length) {
+      tb.innerHTML = '<tr><td colspan="8" style="color:var(--muted);text-align:center;padding:18px;">Nenhum jogador conectado no momento.</td></tr>';
+    } else {
+      tb.innerHTML = d.players.map(p => {
+        const rc = p.role === 2 ? 'b-admin' : (p.role === 1 ? 'b-vip' : 'b-user');
+        const rn = p.role === 2 ? 'ADMIN' : (p.role === 1 ? 'VIP' : 'PLAYER');
+        return `<tr>
+          <td>#${p.id}</td>
+          <td><b>${p.name}</b> ${p.inVeh ? '<span style="color:var(--cyan);font-size:11px;">[Carro]</span>' : ''}</td>
+          <td><span class="badge ${rc}">${rn}</span></td>
+          <td>${p.zone || 'Leonida'}</td>
+          <td>${p.hp}/${p.maxHp}</td>
+          <td style="color:var(--green);font-weight:700;">$${p.money.toLocaleString('pt-BR')}</td>
+          <td style="color:var(--muted);">${p.ip}</td>
+          <td>
+            <div class="row">
+              <button class="btn btn-sm btn-cyan" onclick="act('/api/action?cmd=heal&id=${p.id}')">Curar</button>
+              <button class="btn btn-sm btn-gold" onclick="act('/api/action?cmd=money&id=${p.id}&amount=50000')">+$50k</button>
+              <button class="btn btn-sm" onclick="act('/api/action?cmd=role&id=${p.id}')">Cargo</button>
+              <button class="btn btn-sm btn-red" onclick="act('/api/action?cmd=kick&id=${p.id}')">Kick</button>
+              <button class="btn btn-sm btn-red" onclick="act('/api/action?cmd=ban&id=${p.id}')">Ban</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    const lb = document.getElementById('logBox');
+    lb.innerHTML = d.logs.map(l => `<div class="log-line">${l}</div>`).join('');
+    lb.scrollTop = lb.scrollHeight;
+
+    const pb = document.getElementById('pluginsBox');
+    if (d.plugins && d.plugins.length) {
+      pb.innerHTML = d.plugins.map(pl => `<div style="padding:4px 0;border-bottom:1px solid #1f2840;color:#fff;">• ${pl}</div>`).join('');
+    } else {
+      pb.innerHTML = 'Coloque arquivos .asi ou scripts na pasta <b>plugins\\</b> do servidor.';
+    }
+  } catch (e) {}
+}
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

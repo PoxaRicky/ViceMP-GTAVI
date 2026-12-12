@@ -1,0 +1,11 @@
+=== PASTA DE PLUGINS / MODS DO SERVIDOR VICEMP v3.0 PRO ===
+
+Coloque aqui os arquivos de plugins/mods (.asi, .dll, .lua, .json) que deseja
+gerenciar pelo Painel Web (http://localhost:8080).
+
+O Painel Web lista automaticamente todos os arquivos dentro desta pasta na aba
+"Plugins / Mods" para controle de versão do seu servidor.
+
+Dica para clientes (jogadores):
+Os plugins .asi do cliente (como ViceMP.asi, Kerosene addons, etc.) devem ser
+colocados na pasta "mods" do GTA VI (ex: Larp\mods\).

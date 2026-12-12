@@ -1,103 +1,95 @@
-# ViceMP v2.0 PRO — Multiplayer Online & LAN para GTA VI (PC)
+# ViceMP v3.0 PRO — Servidor Multiplayer Online & RP para GTA VI (`1.0.2.1`)
 
-Framework Multiplayer/Co-op **Cliente + Servidor Autoritativo UDP** para **GTA VI (Xbox Series build `1.0.2.1` via LARP-AMD / ReVIctory + Kerosene / ViceHook)**, com descoberta automática na rede local (estilo Minecraft), conexão por IP direto, blips no mapa, nicks na cabeça e **Painel de Administração completo** — 100% em **Português do Brasil**.
-
----
-
-## Principais Recursos
-
-- **Servidor Autoritativo UDP (`ViceMP_Server.exe`):** até 16 jogadores simultâneos, baixo consumo de CPU (`< 0,1%`), configuração simples via `server.ini`.
-- **Descoberta Automática na LAN (estilo Minecraft):** clique em **Procurar Servidores na Rede (LAN)** dentro do jogo e o plugin encontra e preenche o IP automaticamente.
-- **Conexão por IP Direto ou Domínio:** funciona em rede local (`192.168.x.x`), **Radmin VPN**, **Playit.gg** (túnel UDP gratuito) ou **VPS**.
-- **HUD Profissional estilo FiveM:** barra superior com status **`ONLINE`**, nome do servidor, jogadores conectados, **Ping real em `ms`**, **ID**, **Cargo (`ADMIN`/`PLAYER`)** e **Saldo `$`**.
-- **Nick e Barra de Vida na Cabeça:** exibe **`[ADMIN] Nick`** (dourado) ou **`Nick #ID`** (ciano) + barra de vida acima de todos os jogadores.
-- **Blips Reais no Mapa e Minimapa:** veja onde seus amigos estão em qualquer lugar do mapa + atalho **`F6`** para teleportar até eles.
-- **Veículos Compartilhados (`NetID`):** sincroniza carros sem duplicar quando dois jogadores entram no mesmo veículo.
-- **Painel de Administração (`ADMIN`):**
-  - Puxar todos os jogadores até você
-  - Curar 100% da vida de todos
-  - Dar dinheiro (`+$10.000` / `+$100.000` para todos, ou `+$50.000` para um jogador específico)
-  - Enviar **Anúncio Global** com banner dourado no topo da tela de todos
-  - Controlar **Horário Global** (`06:00`, `12:00`, `18:00`, `00:00` ou sincronizar o seu)
-  - Ligar/Desligar **PvP / Fogo Amigo**
-  - Gerenciar jogador individual por ID (Puxar, Curar, Dar Dinheiro, **Kick**)
+> **Jogue GTA VI em modo Online, Co-op ou RP com seus amigos (LAN, Radmin VPN ou Internet), com Painel Web estilo txAdmin (`http://localhost:8080`), Banner de Boas-Vindas, Spawn Oficial sincronizado, Contas Persistentes, Chat RP Global e Painel de Administração completo!**
 
 ---
 
-## Como Entrar em um Servidor (Guia para Jogadores / Amigos)
+## Novidades da Versão `v3.0 PRO` (20+ Melhorias)
 
-### Pré-requisitos
-- **GTA VI** rodando no PC via **LARP-AMD** (recomendado) ou **ReVIctory**.
-- **ViceHook.dll** + **Kerosene.asi (`v0.10.1+`)** já instalados na pasta `mods\`.
-
-### Passo a Passo (2 minutos)
-1. Baixe o arquivo **`release/ViceMP.asi`** deste repositório.
-2. Copie o **`ViceMP.asi`** para a pasta `mods\` do seu emulador (ao lado do `Kerosene.asi` e `ViceHook.dll`):
-   - **LARP-AMD:** `...\Larp\mods\ViceMP.asi`
-   - **ReVIctory:** `%LOCALAPPDATA%\revictory\mods\ViceMP.asi`
-3. Abra o GTA VI normalmente e entre no mapa.
-4. Abra o menu Kerosene (**`F5`** no LARP ou **`F7`** no ReVIctory) → **`Addons`** → **`ViceMP Online v2.0`**:
-   - Em **`Seu Apelido (Nick)`**, digite seu nome.
-   - **Se estiver na mesma rede / Radmin VPN:** clique em **`Procurar Servidores na Rede (LAN)`** (o IP e a porta serão preenchidos automaticamente!).
-   - **Se for pela Internet:** digite o endereço em **`IP do Servidor`** e a porta em **`Porta UDP`** (padrão `27777`).
-   - Ligue **`Conectar ao Servidor ViceMP`**.
-5. Assim que a barra verde **`ONLINE`** aparecer no topo da tela, você está conectado! Aperte **`F6`** para teleportar para o lado dos seus amigos.
-
----
-
-## Como Criar e Hospedar Seu Próprio Servidor
-
-### 1. Rodar na sua Rede Local (LAN) ou Radmin VPN
-1. Baixe a pasta **`release/`** (`ViceMP_Server.exe` e `Iniciar_Servidor.bat`).
-2. Abra **`Iniciar_Servidor.bat`**. Na primeira vez, ele cria o arquivo **`server.ini`** automaticamente:
-   ```ini
-   nome=Servidor ViceMP Brasil
-   porta=27777
-   max_jogadores=8
-   senha_admin=admin123
-   pvp_fogo_amigo=0
-   hora_inicial=12
-   dinheiro_inicial=5000
-   ```
-3. O console vai mostrar o seu **IP local** (ex.: `192.168.1.19:27777`).
-4. **Dica:** O primeiro jogador a entrar (ou quem colocar a `senha_admin` no menu do jogo) recebe automaticamente o cargo **`ADMIN`**!
-
-### 2. Deixar Online na Internet de Graça (Sem Abrir Porta no Roteador)
-- **Opção A — Playit.gg (Recomendado, 100% grátis):**
-  1. Baixe o agente gratuito em [playit.gg](https://playit.gg) e crie um túnel **UDP** apontando para a porta local **`27777`**.
-  2. O Playit gera um endereço público (ex.: `meu-gta6.gl.at.ply.gg:15432`).
-  3. Envie esse endereço e porta para seus amigos digitarem no `ViceMP.asi`!
-- **Opção B — Radmin VPN:**
-  1. Crie uma sala no **Radmin VPN** e convide seus amigos.
-  2. Passe seu IP `26.x.x.x` do Radmin (ou peça para clicarem em **Procurar Servidores na Rede (LAN)**).
-- **Opção C — VPS 24h Online:**
-  1. Suba o `ViceMP_Server.exe` em uma VPS Windows, libere a porta **UDP `27777`** no Firewall e compartilhe o IP da VPS.
+1. **Painel Web Local estilo txAdmin (`http://localhost:8080`)**: embutido direto no `ViceMP_Server.exe` — gerencie jogadores, dinheiro, cargos, horário, PvP, anúncios, nome do servidor e plugins direto pelo navegador (Chrome/Edge), mesmo fora do jogo!
+2. **Banner de Boas-Vindas ao Entrar**: exibe `"SEJA BEM-VINDO AO SERVIDOR [NOME]"` + mensagem personalizada + modo de jogo (`RP + Historia`) e seu cargo ao conectar.
+3. **Sincronização de Spawn Oficial**: o Admin pode definir qualquer lugar do mapa como **Spawn Oficial**; novos jogadores que entrarem de outro ponto do mapa/save são levados automaticamente para o ponto oficial do servidor!
+4. **Detector de Região de Leonida em Tempo Real**: identifica automaticamente em qual região cada jogador está (`Vice City`, `Vice Beach`, `Leonida Keys`, `Port Gellhorn`, `Grassrivers`, `Ambrosia`, `Mount Kalaga`) e exibe na barra superior, na lista in-game e no Painel Web.
+5. **Contas Persistentes (`accounts.ini`)**: salva automaticamente o saldo (`$`) e o cargo (`PLAYER`, `VIP`, `ADMIN`) de cada jogador pelo nick!
+6. **Sistema de Cargos Coloridos**: `[ADMIN]` (dourado), `[VIP]` (roxo neon) e `Player #ID` (ciano) acima da cabeça + barra de vida + indicador `[Carro]` / `[X]`.
+7. **Chat RP Global**: envie mensagens pelo menu e acompanhe o feed de chat + entradas/saídas no canto inferior esquerdo da tela.
+8. **Salário Automático RP (Paycheck)**: credita automaticamente bônus em dinheiro a cada 5 minutos (configurável em `server.ini`).
+9. **Reparo Global de Veículos**: o Admin pode consertar instantaneamente os carros de todos os jogadores (no jogo ou pelo Painel Web).
+10. **Sistema de Banimento por IP (`bans.txt`)**: expulse (Kick) ou bana permanentemente por IP diretamente pelo Painel Web ou Menu Admin.
+11. **Edição ao Vivo do Servidor**: mude o Nome do Servidor, Mensagem de Boas-Vindas, Modo, Máx. de Jogadores, Paycheck, Senha Admin e Spawn Oficial pelo Painel Web com sincronização instantânea!
+12. **Gerenciador de Pasta `plugins/`**: visualize todos os plugins/mods instalados na pasta `plugins/` do servidor direto pelo Painel Web.
+13. **Lista de Jogadores Online no Jogo**: submenu exclusivo mostrando todos os slots conectados, cargo, região e distância em metros, com teleporte direto para qualquer ID.
+14. **Auto-Reconexão Inteligente**: se o servidor cair ou reiniciar, o cliente reconecta automaticamente sem precisar fechar o jogo.
+15. **Descoberta Automática LAN (estilo Minecraft)**: 1 clique em `Procurar Servidores na Rede (LAN)` preenche IP e Porta automaticamente.
+16. **Blips Reais no Mapa & Radar**: localização em tempo real de todos os jogadores no minimapa e mapa grande.
+17. **Veículos Sincronizados sem Duplicar**: NetID único + suporte a carona no mesmo carro.
+18. **Armas & Tiros Sincronizados**: com alternância de PvP / Fogo Amigo pelo Admin.
+19. **Horário Global Sincronizado**: presets de Amanhecer (06h), Meio-Dia (12h), Pôr do Sol (18h) e Meia-Noite (00h).
+20. **Modo História + RP Liberado**: funciona em cima do seu save do GTA VI (`LARP-AMD` ou `ReVIctory`) sem perder progresso!
 
 ---
 
-## Estrutura do Repositório
+## Como Entrar em um Servidor (Tutorial para Jogadores)
 
+### 1. Requisitos
+- GTA VI PC (`1.0.2.1`) rodando em **LARP-AMD** (recomendado) ou **ReVIctory**.
+- **Kerosene** (mod menu base) já instalado na pasta `mods/`.
+
+### 2. Instalação do Plugin Cliente (`ViceMP.asi`)
+1. Baixe o arquivo [`release/ViceMP.asi`](release/ViceMP.asi) deste repositório.
+2. Copie `ViceMP.asi` para a pasta `mods` do seu jogo:
+   - **LARP-AMD:** `...\larp-amd\Larp\mods\ViceMP.asi`
+   - **ReVIctory:** `...\revictory\mods\ViceMP.asi`
+3. Inicie o GTA VI normalmente.
+
+### 3. Conectando ao Servidor
+1. Dentro do jogo, abra o menu do Kerosene (**`F5`** no LARP-AMD ou **`F7`** no ReVIctory).
+2. Vá em **`Addons` → `ViceMP Online v3.0 PRO`**.
+3. Preencha seu **Apelido (Nick)**.
+4. Escolha como conectar:
+   - **Mesma rede Wi-Fi/Cabo (LAN):** clique em **`Procurar Servidores na Rede (LAN)`** — o IP e a porta serão preenchidos sozinhos!
+   - **Internet (Radmin VPN / Playit.gg / IP Direto):** digite o IP fornecido pelo dono do servidor em **`IP do Servidor`** e a porta (padrão `27777`).
+5. Ative **`Conectar ao Servidor ViceMP`**.
+6. Pronto! O banner `"SEJA BEM-VINDO AO SERVIDOR"` aparecerá no topo da tela. Aperte **`F6`** a qualquer momento para teleportar até um amigo!
+
+---
+
+## Como Criar e Hospedar Seu Próprio Servidor (Tutorial para Host)
+
+### 1. Baixar os Arquivos do Servidor
+Baixe toda a pasta [`release/`](release/) mantendo esta estrutura:
 ```text
-ViceMP-GTAVI/
-├── release/
-│   ├── ViceMP_Server.exe      # Servidor UDP pronto para rodar
-│   ├── Iniciar_Servidor.bat   # Atalho de inicialização do servidor
-│   └── ViceMP.asi             # Plugin cliente pronto para a pasta mods\
-└── src/
-    ├── vicemp_proto.h         # Protocolo binário UDP v2 (VMP2)
-    ├── vicemp_server.cpp      # Código-fonte C++17 do servidor autoritativo
-    ├── vicemp_client.cpp      # Código-fonte C++17 do plugin Kerosene/ViceHook
-    ├── coop_engine.h          # Helpers GTA VI 1.0.2.1 (spawner TLS, projeção 3D)
-    └── build.bat              # Script de compilação MSVC x64 (Visual Studio 2022)
+ViceMP/
+├── ViceMP_Server.exe
+├── Iniciar_Servidor.bat
+├── Abrir_Painel_Web.bat
+├── web/
+│   └── index.html
+└── plugins/
+    └── LEIA-ME.txt
 ```
+
+### 2. Iniciar o Servidor + Painel Web
+1. Execute **`Iniciar_Servidor.bat`**.
+2. O servidor abrirá no console e seu navegador abrirá automaticamente o **Painel Web Admin** em **`http://localhost:8080`**.
+3. No Painel Web você pode mudar o nome do servidor, mensagem de boas-vindas, modo, senha de Admin, dar dinheiro, curar, expulsar/banir e enviar anúncios na tela de todos!
+
+### 3. Como Seus Amigos Conectam pela Internet?
+- **Opção A (Mais Fácil — Radmin VPN):** Instale o [Radmin VPN](https://www.radmin-vpn.com/) (grátis), crie uma sala e passe o IP `26.x.x.x` para seus amigos.
+- **Opção B (Sem VPN — Playit.gg):** Crie um túnel **UDP** na porta **`27777`** no [Playit.gg](https://playit.gg/) e passe o endereço gerado (`exemplo.gl.at.ply.gg:xxxxx`).
+- **Opção C (Mesma Rede Local):** Basta iniciar o servidor; seus amigos clicam em `Procurar Servidores na Rede (LAN)` dentro do jogo.
 
 ---
 
-## Como Compilar do Zero
-Requer **Visual Studio 2022 Build Tools (C++ x64)** e o **Kerosene / ViceHook SDK**:
-```bat
-cd src
-build.bat
-```
+## Compilando do Código-Fonte
 
-> Projeto educacional e comunitário para modo cooperativo offline/LAN em **GTA VI build 1.0.2.1**.
+Todo o código C++ está em [`src/`](src/):
+- `vicemp_proto.h` — Protocolo binário UDP `VMP3`
+- `vicemp_server.cpp` — Servidor UDP + Servidor Web HTTP embutido (`:8080`)
+- `vicemp_client.cpp` — Plugin Cliente Kerosene (`ViceMP.asi`)
+- `build.bat` — Script de compilação MSVC x64
+
+---
+
+## Créditos
+Criado por **PoxaRicky** com base no SDK **Kerosene** para GTA VI (`1.0.2.1`).
